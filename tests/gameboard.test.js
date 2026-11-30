@@ -84,4 +84,17 @@ describe('Gameboard', () => {
     board.receiveAttack([2, 1]);
     expect(board.allShipsSunk()).toBe(true);
   });
+
+test('places a full standard fleet randomly without overlapping', () => {
+  board.placeFleetRandomly(Array.of(5, 4, 3, 3, 2));
+  let occupiedCells = 0;
+
+  for (let r = 0; r < 10; r += 1) {
+    for (let c = 0; c < 10; c += 1) {
+      if (board.getCell(r, c) !== null) occupiedCells += 1;
+    }
+  }
+
+  expect(occupiedCells).toBe(17);
+});
 });

@@ -1,3 +1,5 @@
+import Ship from './ship.js';
+
 export default class Gameboard {
   #size = 10;
   #grid;
@@ -67,6 +69,30 @@ export default class Gameboard {
   hasBeenAttacked(row, col) {
     return this.#attackedCoords.has(`${row},${col}`);
   }
+
+  reset() {
+  this.#grid = Array.from({ length: this.#size }, () =>
+    Array(this.#size).fill(null)
+  );
+  this.#ships = [];
+  this.#attackedCoords.clear();
+  this.missedAttacks = [];
+}
+
+  placeFleetRandomly(lengths = Array.of(5, 4, 3, 3, 2)) {
+  this.reset();
+  lengths.forEach((length) => {
+    const ship = new Ship(length);
+    let placed = false;
+    while (!placed) {
+      const orientation = Math.random() < 0.5 ? 'horizontal' : 'vertical';
+      const row = Math.floor(Math.random() * this.#size);
+      const col = Math.floor(Math.random() * this.#size);
+      placed = this.placeShip(ship, [row, col], orientation);
+    }
+  });
+}
+
 
   #isInBounds(row, col) {
     return (
