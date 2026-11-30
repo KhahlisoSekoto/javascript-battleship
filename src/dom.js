@@ -14,6 +14,10 @@ export function renderBoard(container, gameboard, { hideShips = false } = {}) {
 
       if (attacked && occupant) {
         cellBtn.classList.add('hit');
+        if (occupant.isSunk()) {
+          cellBtn.classList.add('sunk');
+          cellBtn.textContent = '✕';
+        }
       } else if (attacked) {
         cellBtn.classList.add('miss');
       } else if (occupant && !hideShips) {
@@ -29,3 +33,4 @@ export function updateStatus(message) {
   const statusEl = document.getElementById('status-message');
   statusEl.textContent = message;
 }
+

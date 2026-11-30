@@ -14,6 +14,31 @@ describe('Player', () => {
     expect(human.gameboard).not.toBe(computer.gameboard);
   });
 
+    test('computer targets adjacent squares after scoring a hit', () => {
+  const human = new Player('real');
+  const computer = new Player('computer');
+  const ship = new Ship(3);
+  human.gameboard.placeShip(ship, Array.of(4, 4), 'horizontal');
+
+  let hitFound = false;
+  for (let i = 0; i < 100; i += 1) {
+    const result = computer.makeRandomMove(human.gameboard);
+    if (result === 'hit') {
+      hitFound = true;
+      break;
+    }
+  }
+
+  expect(hitFound).toBe(true);
+
+  for (let i = 0; i < 8 && !ship.isSunk(); i += 1) {
+    computer.makeRandomMove(human.gameboard);
+  }
+
+  expect(ship.isSunk()).toBe(true);
+});
+
+
   test('attacks an enemy gameboard at given coordinates', () => {
     const human = new Player('real');
     const computer = new Player('computer');
